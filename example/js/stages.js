@@ -10,6 +10,7 @@ function toyTruck(ws){const g=new T.Group(),b=lam('#ff3f38'),k=lam('#2b2f3a'),w=
 export function stages({RF,sc,r,path,ground,W,Mx}){
  const hero=RF.hero||RF.H,real=[...hero.children],toy=toyTruck(RF.wh);hero.add(toy);
  const meshes=[];real.forEach(c=>c.traverse(x=>{if(x.isMesh&&!Array.isArray(x.material))meshes.push([x,x.material,x.material.userData.clean||x.material]);}));
+ for(const[,,c]of meshes)if(c.metalness>.25){c.metalness=.1;c.roughness=Math.min(c.roughness,.55);c.color.lerp(new T.Color('#9fb0c6'),.38);}   // no reflections before word 4: metal would be black
  // land: flat white plates and a blue-grey road, with the same ramps
  const land=new T.Group();sc.add(land);{const P=[],C=[],cs=['#f4f8ff','#e6eefb','#ffffff'].map(c=>new T.Color(c)),rd=['#93a2ba','#8a99b2'].map(c=>new T.Color(c));let n=0;
   const strip=(xs,step,col,H)=>{for(let z=40;z>-RF.L_;z-=step)for(let i=0;i<xs.length-1;i++){const at=(d,q)=>[path(q)+d,H(d,q),q],a=at(xs[i],z),b=at(xs[i+1],z),c=at(xs[i],z-step),d=at(xs[i+1],z-step);for(const t of[[a,b,c],[b,d,c]]){for(const v of t)P.push(...v);const k=col(z,n++);for(let j=0;j<3;j++)C.push(k.r,k.g,k.b);}}};
@@ -25,16 +26,20 @@ export function stages({RF,sc,r,path,ground,W,Mx}){
  const mt=new T.Group();sc.add(mt);{const all=[];for(const[x,z,h,R]of[[-250,-160,700,560],[190,-460,560,520],[720,-330,470,560],[-980,-360,480,620],[1250,-520,430,560]]){const c=new T.Mesh(new T.ConeGeometry(R,h,7),lam('#8fa6d2',{fog:false,emissive:'#3a4a6e'})),k=new T.Mesh(new T.ConeGeometry(R*.36,h*.36,7),lam('#ffffff',{fog:false,emissive:'#5a6478'}));c.position.set(x,h/2-40,z);k.position.set(x,h*.82-38,z+3);all.push(c,k);}
   for(const[x,y,k]of[[-620,900,1.3],[520,1010,1.1],[-40,1180,.8]])for(let j=0;j<3;j++){const s=new T.Mesh(new T.IcosahedronGeometry(90*k*(j===1?1.35:1),0),lam('#ffffff',{fog:false,emissive:'#7f8aa0'}));s.scale.y=.62;s.position.set(x+(j-1)*110*k,y,-500);all.push(s);}
   all.forEach((q,i)=>{q.renderOrder=-50;q.frustumCulled=false;mt.add(q);});const l=all[all.length-1];l.renderOrder=-49;l.onAfterRender=q=>q.clearDepth();}
+ const cv=document.createElement('canvas');cv.width=8;cv.height=512;{const c=cv.getContext('2d'),g=c.createLinearGradient(0,0,0,512);for(const[o,k]of[[0,'#3f9cf2'],[.26,'#74bdfa'],[.45,'#bfe2fd'],[.57,'#f4faff'],[1,'#f4faff']])g.addColorStop(o,k);c.fillStyle=g;c.fillRect(0,0,8,512);}const morn=new T.CanvasTexture(cv);morn.colorSpace=T.SRGBColorSpace;const hz=new T.Color('#cfe3f7'),fc=sc.fog.color.clone();
  const hemi=new T.HemisphereLight('#e8f3ff','#b9c6dd',0);sc.add(hemi);
  const sky=new T.Color('#6fc6ff'),L=RF.sunL,S0=L.color.clone(),P0=W.sunPower,F0=RF.fill.map(f=>f.intensity),d0=sc.fog.density,env=sc.environment,bg=sc.background;
+ // soft dark patch under the truck for the half-built steps, laid on the ground; word 6 swaps it for the real sun shadow
+ const bg_=new T.PlaneGeometry(1,1,28,28),bp=bg_.attributes.position,b0=bp.array.slice(),blob=new T.Mesh(bg_,new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,uniforms:{a:{value:.7}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:'uniform float a;varying vec2 u;void main(){vec2 q=abs(u);float d=length(max(q-vec2(.42,.5),0.))/.5;gl_FragColor=vec4(.10,.17,.34,a*pow(1.-smoothstep(0.,1.,d),1.1));}'}));blob.frustumCulled=false;blob.renderOrder=2;sc.add(blob);const bv=new T.Vector3(),bf=new T.Vector3();
+ const lay=()=>{hero.updateWorldMatrix(true,false);bv.setFromMatrixPosition(hero.matrixWorld);bf.set(0,0,1).transformDirection(hero.matrixWorld);const y=Math.atan2(bf.x,bf.z),c=Math.cos(y),n=Math.sin(y);for(let i=0;i<bp.count;i++){const a=b0[i*3]*3.5,b=b0[i*3+1]*6.6,x=bv.x+a*c+b*n,z=bv.z-a*n+b*c;bp.setXYZ(i,x,ground(x,z)+.03,z);}bp.needsUpdate=true;const h=Math.max(0,bv.y-ground(bv.x,bv.z));blob.material.uniforms.a.value=.95/(1+h*.9);};
  return(st,p)=>{const lit=st>=4;
   land.visible=st<1;RF.landMesh.visible=st>=1;for(const x of RF.setd)x.visible=st>=1;
   for(const l of RF.lod){const on=st>=1;if(l.far){if(l.n)l.n.visible=on;continue;}const d=p.z-l.z,full=d>-85&&d<150;l.f.visible=on&&full;l.n.visible=on&&!full&&d>0;}
   toy.visible=st<2;real.forEach(x=>x.visible=st>=2);for(const[x,w,c]of meshes)x.material=lit?w:c;
   mt.visible=st<3;mt.position.set(p.x+290,10,p.z-1500);RF.peak.visible=st>=3;RF.uG.value=lit?1:0;
-  RF.sky.visible=lit;sc.background=lit?bg:sky;sc.environment=lit?env:null;sc.fog.density=lit?d0:1e-7;r.toneMapping=lit?T.ACESFilmicToneMapping:T.NoToneMapping;
-  hemi.intensity=lit?0:st<1?2.5:2.8;L.color.copy(lit?S0:new T.Color('#fff8ee'));L.intensity=lit?P0:st<1?1.5:2.2;RF.fill.forEach((f,i)=>f.intensity=lit?F0[i]:0);
+  RF.sky.visible=lit;sc.background=lit?bg:st<1?sky:morn;sc.fog.color.copy(lit?fc:hz);sc.environment=lit?env:null;sc.fog.density=lit?d0:st<1?1e-7:st<3?.00016:.00003;r.toneMapping=lit?T.ACESFilmicToneMapping:T.NoToneMapping;
+  hemi.color.set(st<1?'#e8f3ff':'#bcd9ff');hemi.groundColor.set(st<1?'#b9c6dd':'#a9c4ec');hemi.intensity=lit?0:st<1?2.5:st<3?3.0:1.9;L.color.copy(lit?S0:new T.Color(st<1?'#fff8ee':'#ffe9c8'));L.intensity=lit?P0:st<1?1.5:st<3?5.0:5.9;RF.fill.forEach((f,i)=>f.intensity=lit?F0[i]*(1+1.5*(RF.hk||0)):0);
   const k=st<1;tree.forEach(x=>x.visible=st<5);if(st<5&&pl!==k){pl=k;plant(k);}for(const x of RF.firAll)x.visible=st>=5;if(st<5)for(const f of RF.firs)[...f.a,...f.b].forEach(x=>x.visible=false);
-  L.shadow.intensity=st>=6?1:0;RF.ao.enabled=st>=6;
-  for(const m of RF.marks)m.visible=st>=8;for(const m of[...RF.dirt,RF.clods,RF.spray])m.visible=st>=9;if(st<9)RF.splashM.visible=false;RF.chips.visible=false;
+  L.shadow.intensity=st>=6?1:st>=1?.38:0;blob.visible=st>=1&&st<6;if(blob.visible)lay();RF.ao.enabled=st>=6;
+  for(const m of RF.marks)m.visible=st>=8;for(const m of[...RF.dirt,RF.clods,RF.spray])m.visible=st>=9;if(st<9){RF.splashM.visible=false;if(RF.boom)RF.boom.visible=false;};RF.chips.visible=false;
   RF.mb.pass.enabled=RF.bloom.enabled=st>=10;RF.grade.enabled=lit;if(lit&&st<10){const g=RF.grade.uniforms;g.uCo.value=.42;g.uSa.value=1.06;g.uVi.value=0;}else RF.grade.uniforms.uCo.value=.72;r.toneMappingExposure=W.expo*(st<10?1.12:1);};}
