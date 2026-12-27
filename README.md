@@ -1,33 +1,51 @@
-# Snow rally: make a 3D snow world
+<p align="center"><img src="media/hero.jpg" width="100%" alt="A red trophy truck sliding through deep snow at sunset, with a small picture of the plain toy truck it started from"></p>
 
-**A free Claude skill that puts your three.js model on a snowy mountain pass at golden hour with one call. Made with Claude Opus 5.6.**
+<h1 align="center">Snow Rally</h1>
 
-![The same truck as a toy and after the ten words](media/before-after.jpg)
+<p align="center"><b>Ten words that turn a red box on a grey road into this.<br>Free Claude skill, full three.js scene and 3D truck. Every frame is code.</b></p>
 
-"Make it realistic" is too vague for an AI. This repo holds the ten words from the SNOW reel, the skill that applies them, the full scene and the 3D truck.
+<p align="center">
+<a href="#install-the-skill"><b>Install the skill</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/aiuniqreate/snow-rally/archive/refs/heads/main.zip"><b>Download everything</b></a> &nbsp;·&nbsp;
+<a href="https://aiuniqreate.github.io/#brief"><b>Start a project with me</b></a>
+</p>
 
-### [⬇ Download everything](https://github.com/aiuniqreate/snow-rally/archive/refs/heads/main.zip)
+<p align="center"><img src="media/snow-rally.webp" width="100%" alt="Moving clip: the truck lands a jump, snow bursts up on both sides and it slides toward the mountain"></p>
 
-![The ten words, one after another](media/ten-words.gif)
+<p align="center">⭐ <b>Star this repo</b> to keep it, and <a href="https://github.com/aiuniqreate"><b>follow @aiuniqreate</b></a> to get the next world.</p>
+
+## Same truck, same road, same second
+
+<p align="center"><img src="media/before-after.webp" width="100%" alt="A line sweeps across the picture: plain toy truck on one side, finished snow scene on the other"></p>
+
+"Make it realistic" is too vague for an AI. Naming the exact upgrade is not. Each word below changes one thing you can see.
 
 ## The ten words
 
-Paste them to Claude one at a time and look at the result after each one.
+<table>
+<tr>
+<td width="50%"><img src="media/words/01.jpg" width="100%" alt="Step 1: Flat ground becomes deep snow"><br><b>1. Procedural terrain</b><br>Flat ground becomes deep snow</td>
+<td width="50%"><img src="media/words/02.jpg" width="100%" alt="Step 2: A truck with real parts"><br><b>2. Hard-surface modeling</b><br>A truck with real parts</td>
+</tr>
+<tr>
+<td width="50%"><img src="media/words/03.jpg" width="100%" alt="Step 3: The cone becomes a mountain"><br><b>3. Fractal noise</b><br>The cone becomes a mountain</td>
+<td width="50%"><img src="media/words/04.jpg" width="100%" alt="Step 4: The sun comes out"><br><b>4. Golden hour lighting</b><br>The sun comes out</td>
+</tr>
+<tr>
+<td width="50%"><img src="media/words/05.jpg" width="100%" alt="Step 5: A few trees become a forest"><br><b>5. Instancing</b><br>A few trees become a forest</td>
+<td width="50%"><img src="media/words/06.jpg" width="100%" alt="Step 6: The truck sits on the snow"><br><b>6. Contact shadows</b><br>The truck sits on the snow</td>
+</tr>
+<tr>
+<td width="50%"><img src="media/words/07.jpg" width="100%" alt="Step 7: It jumps"><br><b>7. Suspension physics</b><br>It jumps</td>
+<td width="50%"><img src="media/words/08.jpg" width="100%" alt="Step 8: Every slide leaves a mark"><br><b>8. Track decals</b><br>Every slide leaves a mark</td>
+</tr>
+<tr>
+<td width="50%"><img src="media/words/09.jpg" width="100%" alt="Step 9: Snow blasts off the tyres"><br><b>9. Particle physics</b><br>Snow blasts off the tyres</td>
+<td width="50%"><img src="media/words/10.jpg" width="100%" alt="Step 10: The road blurs, the truck stays sharp"><br><b>10. Motion blur + color grade</b><br>The road blurs, the truck stays sharp</td>
+</tr>
+</table>
 
-| | Word | What it changes |
-|---|---|---|
-| 1 | Procedural terrain | Flat ground becomes deep snow |
-| 2 | Hard-surface modeling | A truck with real parts |
-| 3 | Fractal noise | The cone becomes a mountain |
-| 4 | Golden hour lighting | The sun comes out |
-| 5 | Instancing | A few trees become a forest |
-| 6 | Contact shadows | The truck sits on the snow |
-| 7 | Suspension physics | It jumps |
-| 8 | Track decals | Every slide leaves a mark |
-| 9 | Particle physics | Snow blasts off the tyres |
-| 10 | Motion blur + color grade | The road blurs, the truck stays sharp |
-
-The full wording is in [`ten-words.md`](skills/make-3d-snow-world/references/ten-words.md).
+Paste them to Claude one at a time and look at the picture after each one. The full wording is in [`ten-words.md`](skills/make-3d-snow-world/references/ten-words.md).
 
 ## Install the skill
 
@@ -37,15 +55,15 @@ The full wording is in [`ten-words.md`](skills/make-3d-snow-world/references/ten
 npx skills add aiuniqreate/snow-rally
 ```
 
-**By hand:** download the zip and put the `skills/make-3d-snow-world` folder in `~/.claude/skills/`.
-
 Then open your three.js project and type:
 
 ```
 Use make-3d-snow-world on this scene. Put my truck in the snow and make it jump.
 ```
 
-## See the snow scene on your computer
+**By hand:** [download the zip](https://github.com/aiuniqreate/snow-rally/archive/refs/heads/main.zip) and put the `skills/make-3d-snow-world` folder in `~/.claude/skills/`.
+
+## Run the scene on your computer
 
 From the downloaded folder:
 
@@ -54,25 +72,43 @@ python3 skills/make-3d-snow-world/scripts/get_assets.py example/assets
 python3 -m http.server 8000 --directory example
 ```
 
-Then open http://localhost:8000 in Chrome. Press 0 to 9 to see each step and F for the finished look. The first command downloads about 200 MB of free Poly Haven scans. The scene is heavy: it is made for rendering video, not for smooth live play, and the truck drives itself.
+Open http://localhost:8000 in Chrome. Press **0** to **9** to see each step and **F** for the finished look.
+
+The first command downloads about 200 MB of free Poly Haven scans. The scene is made for rendering video, so it is too heavy for smooth live play, and the truck drives itself.
+
+## What is inside
+
+| | |
+|---|---|
+| `skills/make-3d-snow-world` | The Claude skill: puts your own model on this mountain pass with one call |
+| `example` | The full scene from the reel, with the 3D truck |
+| `example/blender/truck.py` | The Blender script that builds the truck |
 
 ## Good to know
 
 - The skill has one world. For anything else, use the ten words as a plan.
-- The skill gives your model real surfaces and light. It cannot fix a model made of plain boxes.
+- It gives your model real surfaces and light. It cannot fix a model made of plain boxes.
 - It took many rounds to build. Expect several rounds on your scene too.
 - Tested with three.js r186 in Chrome on an M1 Mac. Phones and Windows were not tested.
-- The reel's sound and editing are not included.
+- The pictures on this page come from the reel version of the scene, which has a closer camera and a bigger splash. The reel's sound and editing are not included.
 - It is an independent skill, not made or endorsed by Anthropic.
 
-Want fire instead of snow? Use [Volcano rally](https://github.com/aiuniqreate/volcano-rally).
+## More free worlds
+
+| | |
+|---|---|
+| 🌋 [Volcano Rally](https://github.com/aiuniqreate/volcano-rally) | The same idea with fire and rock |
+| 🏍️ [Neon Bike Ride](https://github.com/aiuniqreate/neon-bike-ride) | A rainy neon street you can ride in the browser |
+| 🐈 [One Cat, Ten Styles](https://github.com/aiuniqreate/one-cat-ten-styles) | One cat, ten art styles, one file |
+
+New ones appear first on [Instagram @aiuniqreate](https://instagram.com/aiuniqreate).
+
+## Want something like this for your product?
+
+I'm Nasim, founder of AIUNIQreate. I build launch reels, playable 3D demos and custom Claude skills for brands and teams.
+
+### [Start your project →](https://aiuniqreate.github.io/#brief)
 
 ## Licence
 
 [MIT](LICENSE) for our code and model. Third-party parts are listed in [THIRD-PARTY.txt](THIRD-PARTY.txt).
-
-## Made by AIUNIQreate
-
-More free kits: [Neon Bike Ride](https://github.com/aiuniqreate/neon-bike-ride) and [@aiuniqreate on Instagram](https://instagram.com/aiuniqreate).
-
-Need a 3D demo or a custom Claude skill for your team? [Start a project](https://aiuniqreate.apps.grok.bot/#brief).
