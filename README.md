@@ -6,7 +6,7 @@
 
 <p align="center">
 <a href="#install-the-skill"><b>Install the skill</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/aiuniqreate/snow-rally/archive/refs/heads/main.zip"><b>Download everything</b></a> &nbsp;·&nbsp;
+<a href="#the-ten-words"><b>See the ten words</b></a> &nbsp;·&nbsp;
 <a href="https://aiuniqreate.github.io/#brief"><b>Start a project with me</b></a>
 </p>
 
@@ -61,11 +61,11 @@ Then open your three.js project and type:
 Use make-3d-snow-world on this scene. Put my truck in the snow and make it jump.
 ```
 
-**By hand:** [download the zip](https://github.com/aiuniqreate/snow-rally/archive/refs/heads/main.zip) and put the `skills/make-3d-snow-world` folder in `~/.claude/skills/`.
+**By hand:** [download the skill](https://github.com/aiuniqreate/snow-rally/raw/main/make-3d-snow-world.zip), unzip it, and put the `make-3d-snow-world` folder in `~/.claude/skills/`.
 
 ## Run the scene on your computer
 
-From the downloaded folder:
+Get the project with `git clone https://github.com/aiuniqreate/snow-rally`, open a terminal in its folder, then:
 
 ```bash
 python3 skills/make-3d-snow-world/scripts/get_assets.py example/assets
@@ -93,12 +93,23 @@ The first command downloads about 200 MB of free Poly Haven scans. The scene is 
 - The pictures on this page come from the reel version of the scene, which has a closer camera and a bigger splash. The reel's sound and editing are not included.
 - It is an independent skill, not made or endorsed by Anthropic.
 
+## Used it? Give credit
+
+Post what you made and tag [@aiuniqreate](https://instagram.com/aiuniqreate). I love seeing them. Please add this line to your post or project:
+
+```
+Made with Snow Rally by AIUNIQreate: https://github.com/aiuniqreate/snow-rally
+```
+
+If you copy the code or models, the licence says you must keep the AIUNIQreate copyright notice. The AIUNIQreate name and logo are not free to use as your own.
+
 ## More free worlds
 
 | | |
 |---|---|
 | 🌋 [Volcano Rally](https://github.com/aiuniqreate/volcano-rally) | The same idea with fire and rock |
 | 🏍️ [Neon Bike Ride](https://github.com/aiuniqreate/neon-bike-ride) | A rainy neon street you can ride in the browser |
+| 🤖 [Make 3D look real](https://github.com/aiuniqreate/make-3d-look-real) | A lighter Claude skill for any three.js scene, runs live |
 | 🐈 [One Cat, Ten Styles](https://github.com/aiuniqreate/one-cat-ten-styles) | One cat, ten art styles, one file |
 
 New ones appear first on [Instagram @aiuniqreate](https://instagram.com/aiuniqreate).

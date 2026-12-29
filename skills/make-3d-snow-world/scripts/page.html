@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf8><title>My vehicle · make-3d-snow-world</title><body style="margin:0;background:#111;overflow:hidden">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+<!-- Starter page. Save as index.html next to the .js files from scripts/, assets/ and your hero.glb. scripts/shot.mjs can photograph it as it is. -->
+<script type=module>
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {makeSnowWorld} from './snow-world.js';
+let stage=10;
+async function make(W,H,ratio=1,opt={}){
+  const renderer=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(ratio);renderer.setSize(W,H);document.body.appendChild(renderer.domElement);
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(52,W/H,.1,6000);
+  const snow=await makeSnowWorld({renderer,scene,camera,assets:'assets',hero:(await new GLTFLoader().loadAsync('hero.glb')).scene,...opt});
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+  window.shot=(t,s=stage)=>{snow.frame(t,s);x.drawImage(renderer.domElement,0,0,W,H);return c.toDataURL('image/jpeg',.95).split(',')[1];};
+  return snow;
+}
+window.make=async(...a)=>{await make(...a);return true;};window.ready=1;
+// opened by hand: keys 0 to 9 show the steps, F shows the finished look. scripts/shot.mjs adds #shot and drives it itself
+if(!location.hash.startsWith('#shot')){const snow=await make(innerWidth,innerHeight,.75);addEventListener('keydown',e=>{if(/^[0-9]$/.test(e.key))stage=+e.key;if(e.key==='f')stage=10;});
+ const s=performance.now();(function go(){snow.frame(9+(performance.now()-s)/1000%30,stage);requestAnimationFrame(go);})();}
+</script>
